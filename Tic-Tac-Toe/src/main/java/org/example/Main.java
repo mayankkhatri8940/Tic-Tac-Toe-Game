@@ -30,7 +30,7 @@ public class Main {
             } else if (hasWon('O')) {
                 System.out.println("Computer wins");
                 gameOver = true;
-            } else if (checkDraw()) {
+            } else if (isDraw()) {
                 System.out.println("Draw");
                 gameOver = true;
             } else {
@@ -96,10 +96,12 @@ public class Main {
         return false;
     }
 
-    static boolean checkDraw() {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                if (board[i][j] == '-') return false;
+    static boolean isDraw() {
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                if (board[r][c] == '-') {
+                    return false;
+                }
             }
         }
         return true;
