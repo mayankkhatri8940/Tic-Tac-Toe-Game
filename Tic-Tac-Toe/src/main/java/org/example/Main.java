@@ -24,10 +24,10 @@ public class Main {
 
             printBoard();
 
-            if (checkWin('X')) {
+            if (hasWon('X')) {
                 System.out.println("Human wins");
                 gameOver = true;
-            } else if (checkWin('O')) {
+            } else if (hasWon('O')) {
                 System.out.println("Computer wins");
                 gameOver = true;
             } else if (checkDraw()) {
@@ -77,13 +77,21 @@ public class Main {
         }
     }
 
-    static boolean checkWin(char p) {
+    static boolean hasWon(char symbol) {
+
         for (int i = 0; i < 3; i++) {
-            if (board[i][0] == p && board[i][1] == p && board[i][2] == p) return true;
-            if (board[0][i] == p && board[1][i] == p && board[2][i] == p) return true;
+            if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol)
+                return true;
+
+            if (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)
+                return true;
         }
-        if (board[0][0] == p && board[1][1] == p && board[2][2] == p) return true;
-        if (board[0][2] == p && board[1][1] == p && board[2][0] == p) return true;
+
+        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol)
+            return true;
+
+        if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)
+            return true;
 
         return false;
     }
