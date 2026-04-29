@@ -1,32 +1,34 @@
+import java.util.Random;
+
 public class Main {
+
     static char[][] board = {
             {'-', '-', '-'},
             {'-', '-', '-'},
             {'-', '-', '-'}
     };
+
     public static void main(String[] args) {
-        int row = 1, col = 1;
-        char symbol = 'X';
-        if (isValidMove(row, col)) {
-            placeMove(row, col, symbol);   // UC6
-            System.out.println("Move placed!");
-        } else {
-            System.out.println("Invalid move!");
-        }
+        computerMove();
         printBoard();
     }
-    static boolean isValidMove(int row, int col) {
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
+
+    static void computerMove() {
+        Random rand = new Random();
+
+        while (true) {
+            int slot = rand.nextInt(9) + 1;
+
+            int row = (slot - 1) / 3;
+            int col = (slot - 1) % 3;
+
+            if (board[row][col] == '-') {
+                board[row][col] = 'O';
+                break;
+            }
         }
-        if (board[row][col] != '-') {
-            return false;
-        }
-        return true;
     }
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
-    }
+
     static void printBoard() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
