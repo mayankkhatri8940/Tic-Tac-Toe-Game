@@ -1,3 +1,4 @@
+import java.util.Scanner;
 import java.util.Random;
 
 public class Main {
@@ -8,19 +9,57 @@ public class Main {
             {'-', '-', '-'}
     };
 
+    static boolean isHumanTurn = true;
+    static boolean gameOver = false;
+
     public static void main(String[] args) {
-        computerMove();
-        printBoard();
+
+        while (!gameOver) {
+
+            if (isHumanTurn) {
+                humanMove();
+            } else {
+                computerMove();
+            }
+
+            printBoard();
+
+            if (checkWin('X')) {
+                System.out.println("Human wins");
+                gameOver = true;
+            } else if (checkWin('O')) {
+                System.out.println("Computer wins");
+                gameOver = true;
+            } else if (checkDraw()) {
+                System.out.println("Draw");
+                gameOver = true;
+            } else {
+                isHumanTurn = !isHumanTurn;
+            }
+        }
+    }
+
+    static void humanMove() {
+        Scanner sc = new Scanner(System.in);
+        int row, col;
+
+        while (true) {
+            row = sc.nextInt();
+            col = sc.nextInt();
+
+            if (row >= 0 && row < 3 && col >= 0 && col < 3 && board[row][col] == '-') {
+                board[row][col] = 'X';
+                break;
+            }
+        }
     }
 
     static void computerMove() {
         Random rand = new Random();
 
         while (true) {
-            int slot = rand.nextInt(9) + 1;
-
-            int row = (slot - 1) / 3;
-            int col = (slot - 1) % 3;
+            int row = rand.nextInt(3);
+            int col = rand.nextInt(3);
 
             if (board[row][col] == '-') {
                 board[row][col] = 'O';
@@ -36,5 +75,25 @@ public class Main {
             }
             System.out.println();
         }
+    }
+
+    static boolean checkWin(char p) {
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == p && board[i][1] == p && board[i][2] == p) return true;
+            if (board[0][i] == p && board[1][i] == p && board[2][i] == p) return true;
+        }
+        if (board[0][0] == p && board[1][1] == p && board[2][2] == p) return true;
+        if (board[0][2] == p && board[1][1] == p && board[2][0] == p) return true;
+
+        return false;
+    }
+
+    static boolean checkDraw() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') return false;
+            }
+        }
+        return true;
     }
 }
